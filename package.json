@@ -17,7 +17,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.8.1",
+    "@inquirer/prompts": "^8.8.2",
     "@optique/core": "^1.4.0",
     "@optique/env": "^1.4.0",
     "@optique/run": "^1.4.0",
@@ -34,7 +34,7 @@
     "expect-type": "^1.4.0",
     "husky": "^9.1.7",
     "oxfmt": "^0.72.0",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   },
   "devEngines": {
