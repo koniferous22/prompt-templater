@@ -4,6 +4,7 @@ import {
   WorkflowStepInputPromptValidatorType,
   type WorkflowStepInputPromptValidatorTypeType,
 } from "../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
+import { FileExtensionSchema } from "../../../../path/customTypes/fileExtension.js";
 import { NonEmptyStringSchema } from "../../../../string/customTypes/string.js";
 
 // interfacing with "validation" layer - required validation
@@ -20,6 +21,12 @@ export const inputPromptValidatorTypeToRequiredSchemaDataMapper = {
       type: z.literal(WorkflowStepInputPromptValidatorType.Number),
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
+  },
+  [WorkflowStepInputPromptValidatorType.PathWithExtension]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.PathWithExtension),
+      extension: FileExtensionSchema,
+    }),
   },
   [WorkflowStepInputPromptValidatorType.String]: {
     schema: z.object({
@@ -49,6 +56,12 @@ export const inputPromptValidatorTypeToOptionalSchemaDataMapper = {
       type: z.literal(WorkflowStepInputPromptValidatorType.Number),
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
+  },
+  [WorkflowStepInputPromptValidatorType.PathWithExtension]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.PathWithExtension),
+      extension: FileExtensionSchema,
+    }),
   },
   [WorkflowStepInputPromptValidatorType.String]: {
     schema: z.object({
@@ -80,6 +93,13 @@ export const inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper = {
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
     defaultValueOutputSchema: z.number(),
+  },
+  [WorkflowStepInputPromptValidatorType.PathWithExtension]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.PathWithExtension),
+      extension: FileExtensionSchema,
+    }),
+    defaultValueOutputSchema: NonEmptyStringSchema,
   },
   [WorkflowStepInputPromptValidatorType.String]: {
     schema: z.object({

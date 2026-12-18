@@ -6,6 +6,7 @@ import {
   WorkflowStepInputPromptValidatorType,
   type WorkflowStepInputPromptValidatorTypeType,
 } from "../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
+import { FileExtensionSchema } from "../../../../path/customTypes/fileExtension.js";
 import {
   inputPromptValidatorTypeToOptionalSchemaDataMapper,
   inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
@@ -48,6 +49,28 @@ const testCasesForInputPromptValidatorTypeToRequiredSchemaDataMapper = [
         result: true,
         parsedValue: {
           type: "number",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.PathWithExtension,
+        inputData: {
+          type: "pathWithExtension",
+          extension: "json",
+        },
+      },
+      testCaseDescription: '"type": "pathWithExtension" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "pathWithExtension",
+          extension: FileExtensionSchema.parse("json"),
         },
       },
       testBehaviourDescription: "should succeed",
@@ -157,6 +180,28 @@ const testCasesForInputPromptValidatorTypeToOptionalSchemaDataMapper = [
   {
     testInput: {
       data: {
+        validatorType: WorkflowStepInputPromptValidatorType.PathWithExtension,
+        inputData: {
+          type: "pathWithExtension",
+          extension: "json",
+        },
+      },
+      testCaseDescription: '"type": "pathWithExtension" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "pathWithExtension",
+          extension: FileExtensionSchema.parse("json"),
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
         validatorType: WorkflowStepInputPromptValidatorType.String,
         inputData: {
           type: "string",
@@ -250,6 +295,28 @@ const testCasesForInputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper 
         result: true,
         parsedValue: {
           type: "number",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.PathWithExtension,
+        inputData: {
+          type: "pathWithExtension",
+          extension: "json",
+        },
+      },
+      testCaseDescription: '"type": "pathWithExtension" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "pathWithExtension",
+          extension: FileExtensionSchema.parse("json"),
         },
       },
       testBehaviourDescription: "should succeed",
