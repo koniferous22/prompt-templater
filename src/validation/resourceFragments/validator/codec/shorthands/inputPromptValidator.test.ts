@@ -37,6 +37,26 @@ const testCasesForInputPromptValidatorTypeToRequiredSchemaDataMapper = [
   {
     testInput: {
       data: {
+        validatorType: WorkflowStepInputPromptValidatorType.GitCommitHash,
+        inputData: {
+          type: "gitCommitHash",
+        },
+      },
+      testCaseDescription: '"type": "gitCommitHash" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "gitCommitHash",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
         validatorType: WorkflowStepInputPromptValidatorType.Number,
         inputData: {
           type: "number",
@@ -180,6 +200,26 @@ const testCasesForInputPromptValidatorTypeToOptionalSchemaDataMapper = [
   {
     testInput: {
       data: {
+        validatorType: WorkflowStepInputPromptValidatorType.GitCommitHash,
+        inputData: {
+          type: "gitCommitHash",
+        },
+      },
+      testCaseDescription: '"type": "gitCommitHash" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "gitCommitHash",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
         validatorType: WorkflowStepInputPromptValidatorType.Number,
         inputData: {
           type: "number",
@@ -315,6 +355,26 @@ const testCasesForInputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper 
         result: true,
         parsedValue: {
           type: "boolean",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.GitCommitHash,
+        inputData: {
+          type: "gitCommitHash",
+        },
+      },
+      testCaseDescription: '"type": "gitCommitHash" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "gitCommitHash",
         },
       },
       testBehaviourDescription: "should succeed",

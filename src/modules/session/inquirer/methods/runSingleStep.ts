@@ -12,6 +12,7 @@ import {
 import type { InputPromptValidationSchema } from "../../../../validation/resourceFragments/validation/codec/shorthands/inputPrompt.js";
 import type { Workflow } from "../../../../validation/resources/config/workflow/schemas/workflow.js";
 import {
+  GitCommitHashSchema,
   NonEmptyStringSchema,
   UrlSchema,
   type NonEmptyString,
@@ -46,6 +47,27 @@ const createInputStepValidatorFn = (
         return true;
       };
     })
+    .with(
+      { type: "required", validator: { type: "gitCommitHash" } },
+      (requiredBooleanValidation) => {
+        return (sessionInput: string | undefined) => {
+          if (sessionInput === undefined) {
+            return (
+              requiredBooleanValidation.error?.requiredErrorMessage ??
+              `Field "${opts.fieldName}" is required`
+            );
+          }
+          const parseResult = GitCommitHashSchema.safeParse(sessionInput);
+          if (!parseResult.success) {
+            return (
+              requiredBooleanValidation.error?.typeErrorMessage ??
+              z.prettifyError(parseResult.error)
+            );
+          }
+          return true;
+        };
+      },
+    )
     .with({ type: "required", validator: { type: "number" } }, (requiredNumericValidation) => {
       return (sessionInput: string | undefined) => {
         if (sessionInput === undefined) {
@@ -147,6 +169,21 @@ const createInputStepValidatorFn = (
         return true;
       };
     })
+    .with(
+      { type: "optional", validator: { type: "gitCommitHash" } },
+      (optionalBooleanValidation) => {
+        return (sessionInput: string | undefined) => {
+          const parseResult = GitCommitHashSchema.optional().safeParse(sessionInput);
+          if (!parseResult.success) {
+            return (
+              optionalBooleanValidation.error?.typeErrorMessage ??
+              z.prettifyError(parseResult.error)
+            );
+          }
+          return true;
+        };
+      },
+    )
     .with({ type: "optional", validator: { type: "number" } }, (optionalNumericValidation) => {
       return (sessionInput: string | undefined) => {
         const parseResult = z.number().optional().safeParse(sessionInput);
@@ -223,6 +260,23 @@ const createInputStepValidatorFn = (
             .boolean()
             .prefault(optionalWithDefaultBooleanValidation.value as any)
             .safeParse(sessionInput);
+          if (!parseResult.success) {
+            return (
+              optionalWithDefaultBooleanValidation.error?.typeErrorMessage ??
+              z.prettifyError(parseResult.error)
+            );
+          }
+          return true;
+        };
+      },
+    )
+    .with(
+      { type: "optionalWithDefault", validator: { type: "gitCommitHash" } },
+      (optionalWithDefaultBooleanValidation) => {
+        return (sessionInput: string | undefined) => {
+          const parseResult = GitCommitHashSchema.prefault(
+            optionalWithDefaultBooleanValidation.value as any,
+          ).safeParse(sessionInput);
           if (!parseResult.success) {
             return (
               optionalWithDefaultBooleanValidation.error?.typeErrorMessage ??

@@ -5,7 +5,11 @@ import {
   type WorkflowStepInputPromptValidatorTypeType,
 } from "../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
 import { FileExtensionSchema } from "../../../../path/customTypes/fileExtension.js";
-import { NonEmptyStringSchema, UrlSchema } from "../../../../string/customTypes/string.js";
+import {
+  GitCommitHashSchema,
+  NonEmptyStringSchema,
+  UrlSchema,
+} from "../../../../string/customTypes/string.js";
 
 // interfacing with "validation" layer - required validation
 
@@ -15,6 +19,12 @@ export const inputPromptValidatorTypeToRequiredSchemaDataMapper = {
       type: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+  },
+  [WorkflowStepInputPromptValidatorType.GitCommitHash]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
   },
   [WorkflowStepInputPromptValidatorType.Number]: {
     schema: z.object({
@@ -57,6 +67,12 @@ export const inputPromptValidatorTypeToOptionalSchemaDataMapper = {
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
   },
+  [WorkflowStepInputPromptValidatorType.GitCommitHash]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
+  },
   [WorkflowStepInputPromptValidatorType.Number]: {
     schema: z.object({
       type: z.literal(WorkflowStepInputPromptValidatorType.Number),
@@ -98,6 +114,13 @@ export const inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper = {
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
     defaultValueOutputSchema: z.boolean(),
+  },
+  [WorkflowStepInputPromptValidatorType.GitCommitHash]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.GitCommitHash),
+    defaultValueOutputSchema: GitCommitHashSchema,
   },
   [WorkflowStepInputPromptValidatorType.Number]: {
     schema: z.object({
