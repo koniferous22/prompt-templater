@@ -96,6 +96,26 @@ const testCasesForInputPromptValidatorTypeToRequiredSchemaDataMapper = [
       testBehaviourDescription: "should succeed",
     },
   },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.Url,
+        inputData: {
+          type: "url",
+        },
+      },
+      testCaseDescription: '"type": "url" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "url",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
 ] satisfies {
   testInput: {
     data: {
@@ -219,6 +239,26 @@ const testCasesForInputPromptValidatorTypeToOptionalSchemaDataMapper = [
       testBehaviourDescription: "should succeed",
     },
   },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.Url,
+        inputData: {
+          type: "url",
+        },
+      },
+      testCaseDescription: '"type": "url" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "url",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
 ] satisfies {
   testInput: {
     data: {
@@ -337,6 +377,26 @@ const testCasesForInputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper 
         result: true,
         parsedValue: {
           type: "string",
+        },
+      },
+      testBehaviourDescription: "should succeed",
+    },
+  },
+  {
+    testInput: {
+      data: {
+        validatorType: WorkflowStepInputPromptValidatorType.Url,
+        inputData: {
+          type: "url",
+        },
+      },
+      testCaseDescription: '"type": "url" input',
+    },
+    testOutcome: {
+      data: {
+        result: true,
+        parsedValue: {
+          type: "url",
         },
       },
       testBehaviourDescription: "should succeed",

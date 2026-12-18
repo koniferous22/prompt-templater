@@ -13,3 +13,7 @@ export const NonEmptyStringSchema = z
   .brand<"NonEmptyString">();
 
 export type NonEmptyString = z.output<typeof NonEmptyStringSchema>;
+
+export const UrlSchema = NonEmptyStringSchema.check(z.url()).brand<"Url">();
+
+export type Url = z.output<typeof UrlSchema>;

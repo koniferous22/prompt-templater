@@ -13,6 +13,7 @@ import type { InputPromptValidationSchema } from "../../../../validation/resourc
 import type { Workflow } from "../../../../validation/resources/config/workflow/schemas/workflow.js";
 import {
   NonEmptyStringSchema,
+  UrlSchema,
   type NonEmptyString,
 } from "../../../../validation/string/customTypes/string.js";
 import type { ResourceContext } from "../../../resourceContext/factory/resourceContext.js";
@@ -118,6 +119,23 @@ const createInputStepValidatorFn = (
         return true;
       };
     })
+    .with({ type: "required", validator: { type: "url" } }, (requiredStringValidation) => {
+      return (sessionInput: string | undefined) => {
+        if (sessionInput === undefined) {
+          return (
+            requiredStringValidation.error?.requiredErrorMessage ??
+            `Field "${opts.fieldName}" is required`
+          );
+        }
+        const parseResult = UrlSchema.safeParse(sessionInput);
+        if (!parseResult.success) {
+          return (
+            requiredStringValidation.error?.typeErrorMessage ?? z.prettifyError(parseResult.error)
+          );
+        }
+        return true;
+      };
+    })
     .with({ type: "optional", validator: { type: "boolean" } }, (optionalBooleanValidation) => {
       return (sessionInput: string | undefined) => {
         const parseResult = z.boolean().optional().safeParse(sessionInput);
@@ -178,6 +196,17 @@ const createInputStepValidatorFn = (
     .with({ type: "optional", validator: { type: "string" } }, (optionalStringValidation) => {
       return (sessionInput: string | undefined) => {
         const parseResult = NonEmptyStringSchema.optional().safeParse(sessionInput);
+        if (!parseResult.success) {
+          return (
+            optionalStringValidation.error?.typeErrorMessage ?? z.prettifyError(parseResult.error)
+          );
+        }
+        return true;
+      };
+    })
+    .with({ type: "optional", validator: { type: "url" } }, (optionalStringValidation) => {
+      return (sessionInput: string | undefined) => {
+        const parseResult = UrlSchema.optional().safeParse(sessionInput);
         if (!parseResult.success) {
           return (
             optionalStringValidation.error?.typeErrorMessage ?? z.prettifyError(parseResult.error)
@@ -262,6 +291,23 @@ const createInputStepValidatorFn = (
       (optionalWithDefaultStringValidation) => {
         return (sessionInput: string | undefined) => {
           const parseResult = NonEmptyStringSchema.prefault(
+            optionalWithDefaultStringValidation.value as any,
+          ).safeParse(sessionInput);
+          if (!parseResult.success) {
+            return (
+              optionalWithDefaultStringValidation.error?.typeErrorMessage ??
+              z.prettifyError(parseResult.error)
+            );
+          }
+          return true;
+        };
+      },
+    )
+    .with(
+      { type: "optionalWithDefault", validator: { type: "url" } },
+      (optionalWithDefaultStringValidation) => {
+        return (sessionInput: string | undefined) => {
+          const parseResult = UrlSchema.prefault(
             optionalWithDefaultStringValidation.value as any,
           ).safeParse(sessionInput);
           if (!parseResult.success) {

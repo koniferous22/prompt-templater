@@ -5,7 +5,7 @@ import {
   type WorkflowStepInputPromptValidatorTypeType,
 } from "../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
 import { FileExtensionSchema } from "../../../../path/customTypes/fileExtension.js";
-import { NonEmptyStringSchema } from "../../../../string/customTypes/string.js";
+import { NonEmptyStringSchema, UrlSchema } from "../../../../string/customTypes/string.js";
 
 // interfacing with "validation" layer - required validation
 
@@ -33,6 +33,12 @@ export const inputPromptValidatorTypeToRequiredSchemaDataMapper = {
       type: z.literal(WorkflowStepInputPromptValidatorType.String),
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
+  },
+  [WorkflowStepInputPromptValidatorType.Url]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Url),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Url),
   },
 } satisfies Record<
   WorkflowStepInputPromptValidatorTypeType,
@@ -68,6 +74,12 @@ export const inputPromptValidatorTypeToOptionalSchemaDataMapper = {
       type: z.literal(WorkflowStepInputPromptValidatorType.String),
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
+  },
+  [WorkflowStepInputPromptValidatorType.Url]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Url),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Url),
   },
 } satisfies Record<
   WorkflowStepInputPromptValidatorTypeType,
@@ -107,6 +119,13 @@ export const inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper = {
     }),
     shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
     defaultValueOutputSchema: NonEmptyStringSchema,
+  },
+  [WorkflowStepInputPromptValidatorType.Url]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Url),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Url),
+    defaultValueOutputSchema: UrlSchema,
   },
 } satisfies Record<
   WorkflowStepInputPromptValidatorTypeType,
