@@ -1,0 +1,99 @@
+import z from "zod";
+
+import {
+  WorkflowStepInputPromptValidatorType,
+  type WorkflowStepInputPromptValidatorTypeType,
+} from "../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
+import { NonEmptyStringSchema } from "../../../../string/customTypes/string.js";
+
+// interfacing with "validation" layer - required validation
+
+export const inputPromptValidatorTypeToRequiredSchemaDataMapper = {
+  [WorkflowStepInputPromptValidatorType.Boolean]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+  },
+  [WorkflowStepInputPromptValidatorType.Number]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Number),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
+  },
+  [WorkflowStepInputPromptValidatorType.String]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.String),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
+  },
+} satisfies Record<
+  WorkflowStepInputPromptValidatorTypeType,
+  {
+    schema: z.ZodObject<{ type: z.ZodLiteral }>;
+    shorthandSchema?: z.ZodLiteral<WorkflowStepInputPromptValidatorTypeType>;
+  }
+>;
+
+// interfacing with "validation" layer - optional validation
+
+export const inputPromptValidatorTypeToOptionalSchemaDataMapper = {
+  [WorkflowStepInputPromptValidatorType.Boolean]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+  },
+  [WorkflowStepInputPromptValidatorType.Number]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Number),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
+  },
+  [WorkflowStepInputPromptValidatorType.String]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.String),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
+  },
+} satisfies Record<
+  WorkflowStepInputPromptValidatorTypeType,
+  {
+    schema: z.ZodObject<{ type: z.ZodLiteral }>;
+    shorthandSchema?: z.ZodLiteral<WorkflowStepInputPromptValidatorTypeType>;
+  }
+>;
+
+// interfacing with "validation" layer - optional with default value validation
+
+export const inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper = {
+  [WorkflowStepInputPromptValidatorType.Boolean]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Boolean),
+    defaultValueOutputSchema: z.boolean(),
+  },
+  [WorkflowStepInputPromptValidatorType.Number]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.Number),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.Number),
+    defaultValueOutputSchema: z.number(),
+  },
+  [WorkflowStepInputPromptValidatorType.String]: {
+    schema: z.object({
+      type: z.literal(WorkflowStepInputPromptValidatorType.String),
+    }),
+    shorthandSchema: z.literal(WorkflowStepInputPromptValidatorType.String),
+    defaultValueOutputSchema: NonEmptyStringSchema,
+  },
+} satisfies Record<
+  WorkflowStepInputPromptValidatorTypeType,
+  {
+    schema: z.ZodObject<{ type: z.ZodLiteral }>;
+    shorthandSchema?: z.ZodLiteral<WorkflowStepInputPromptValidatorTypeType>;
+    defaultValueInputSchema?: z.ZodType<any>;
+    defaultValueOutputSchema: z.ZodType<any>;
+  }
+>;

@@ -20,7 +20,9 @@ const testCasesForCreateTemplateVariableSpecsFromWorkflowData = [
             type: "input",
             validation: {
               type: "optional",
-              validator: "string",
+              validator: {
+                type: "string",
+              },
             },
           },
           {
@@ -78,7 +80,9 @@ const testCasesForCreateTemplateVariableSpecsFromWorkflowData = [
             type: "input",
             validation: {
               type: "optional",
-              validator: "string",
+              validator: {
+                type: "string",
+              },
             },
           },
           {
@@ -137,7 +141,9 @@ const testCasesForCreateTemplateVariableSpecsFromWorkflowData = [
             type: "input",
             validation: {
               type: "optional",
-              validator: "string",
+              validator: {
+                type: "string",
+              },
             },
           },
           {

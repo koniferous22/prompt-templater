@@ -194,6 +194,7 @@ const testCasesForInputWorkflowStepSchema = [
         id: "input",
         type: "input",
         message: "Enter something",
+        // @ts-expect-error should be supported, just getting outlier TS error
         validation: {
           type: "optionalWithDefault",
           value: "test",

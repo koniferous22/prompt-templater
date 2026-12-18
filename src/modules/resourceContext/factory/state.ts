@@ -1,5 +1,8 @@
 import { err, Ok, ok } from "neverthrow";
 import { match } from "ts-pattern";
+// Note - imported for typescript error workaround
+// oxlint-disable-next-line no-unused-vars
+import type * as core from "zod/v4/core";
 
 import type { AppErrorCode } from "../../../constants/errorCodes.js";
 import { isNonEmptyArray } from "../../../utils/array/isNonEmptyArray.js";

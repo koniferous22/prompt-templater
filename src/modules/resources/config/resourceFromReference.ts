@@ -1,4 +1,7 @@
 import { ok } from "neverthrow";
+// Note - imported for typescript error workaround
+// oxlint-disable-next-line no-unused-vars
+import type * as core from "zod/v4/core";
 
 import type { ConfigResourceReference } from "../../../validation/resourceReference/config/schemas/configResourceReference.js";
 import type { WorkspaceContext } from "../../../validation/workspaceContext/schemas/workspaceContext.js";
