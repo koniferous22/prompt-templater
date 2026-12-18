@@ -3,14 +3,9 @@ import z from "zod";
 import type { WorkflowStepInputPromptValidatorTypeType } from "../../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
 import type { AtLeastOneKey } from "../../../../../../generics/generics.js";
 import type { NonEmptyArray } from "../../../../../array/higher-order/nonEmptyArray.js";
-import { NonEmptyStringSchema } from "../../../../../string/customTypes/string.js";
+import { InputPromptOptionalValidationErrorMessageShorthandSchema } from "../errorMessages/inputPromptOptionalValidation.js";
 
-const InputPromptRequiredValidationErrorMessageSchema = z.object({
-  requiredErrorMessage: NonEmptyStringSchema.optional(),
-  typeErrorMessage: NonEmptyStringSchema.optional(),
-});
-
-export const createRequiredValidationSchema = <
+export const createOptionalValidationFragmentSchema = <
   const ValidatorOptions extends Record<
     WorkflowStepInputPromptValidatorTypeType,
     {
@@ -55,8 +50,8 @@ export const createRequiredValidationSchema = <
       ? validatorCodecSchema
       : validatorCodecSchema.prefault(options.defaultShorthand);
   return z.object({
-    type: z.literal("required"),
+    type: z.literal("optional"),
     validator: validatorSchema,
-    error: InputPromptRequiredValidationErrorMessageSchema.optional(),
+    error: InputPromptOptionalValidationErrorMessageShorthandSchema.optional(),
   });
 };

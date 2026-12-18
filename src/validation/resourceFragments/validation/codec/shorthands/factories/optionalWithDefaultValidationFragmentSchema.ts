@@ -5,7 +5,7 @@ import type { AtLeastOneKey } from "../../../../../../generics/generics.js";
 import type { NonEmptyArray } from "../../../../../array/higher-order/nonEmptyArray.js";
 import { InputPromptOptionalValidationErrorMessageShorthandSchema } from "../errorMessages/inputPromptOptionalValidation.js";
 
-export const createOptionalWithDefaultValidationSchema = <
+export const createOptionalWithDefaultValidationFragmentSchema = <
   const ValidatorOptions extends Record<
     WorkflowStepInputPromptValidatorTypeType,
     {

@@ -3,27 +3,25 @@ import { describe, expect, it } from "bun:test";
 import z from "zod";
 
 import type { WorkflowStepInputPromptValidatorTypeType } from "../../../../../../constants/enums/workflowStep/inputPromptValidatorType.js";
-import { inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper } from "../../../../validator/codec/shorthands/inputPromptValidator.js";
-import { createOptionalWithDefaultValidationSchema } from "./optionalWithDefaultValidationSchema.js";
+import { inputPromptValidatorTypeToOptionalSchemaDataMapper } from "../../../../validator/codec/shorthands/inputPromptValidator.js";
+import { createOptionalValidationFragmentSchema } from "./optionalValidationFragmentSchema.js";
 
 const testCasesForCreateFolderWithContentsSchema = [
   {
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "string",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: {
             type: "boolean",
           },
-          value: true,
         },
       },
-      testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and boolean validator input",
+      testCaseDescription: "optional input prompt schema validators and boolean validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -36,17 +34,16 @@ const testCasesForCreateFolderWithContentsSchema = [
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "string",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: "boolean",
-          value: true,
         },
       },
       testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and boolean shorthand validator input",
+        "optional input prompt schema validators and boolean shorthand validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -59,19 +56,17 @@ const testCasesForCreateFolderWithContentsSchema = [
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "number",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: {
             type: "number",
           },
-          value: 5,
         },
       },
-      testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and number validator input",
+      testCaseDescription: "optional input prompt schema validators and number validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -84,17 +79,16 @@ const testCasesForCreateFolderWithContentsSchema = [
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "number",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: "number",
-          value: 5,
         },
       },
       testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and number shorthand validator input",
+        "optional input prompt schema validators and number shorthand validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -107,19 +101,17 @@ const testCasesForCreateFolderWithContentsSchema = [
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "string",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: {
             type: "string",
           },
-          value: "hello",
         },
       },
-      testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and string validator input",
+      testCaseDescription: "optional input prompt schema validators and string validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -132,17 +124,16 @@ const testCasesForCreateFolderWithContentsSchema = [
     testInput: {
       data: {
         schema: {
-          validatorOptions: inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
+          validatorOptions: inputPromptValidatorTypeToOptionalSchemaDataMapper,
           defaultShorthand: "string",
         },
         input: {
-          type: "optionalWithDefault",
+          type: "optional",
           validator: "string",
-          value: "hello",
         },
       },
       testCaseDescription:
-        "optional input prompt schema validators with default value prompt schema validators and string shorthand validator input",
+        "optional input prompt schema validators and string shorthand validator input",
     },
     testOutcome: {
       testBehaviourDescription: "should succeed",
@@ -160,13 +151,11 @@ const testCasesForCreateFolderWithContentsSchema = [
           {
             schema: z.ZodObject<{ type: z.ZodLiteral }>;
             shorthandSchema?: z.ZodLiteral<WorkflowStepInputPromptValidatorTypeType>;
-            defaultValueInputSchema?: z.ZodType<any>;
-            defaultValueOutputSchema: z.ZodType<any>;
           }
         >;
         defaultShorthand: WorkflowStepInputPromptValidatorTypeType;
       };
-      input: z.input<ReturnType<typeof createOptionalWithDefaultValidationSchema>>;
+      input: z.input<ReturnType<typeof createOptionalValidationFragmentSchema>>;
     };
     testCaseDescription: string;
   };
@@ -178,16 +167,16 @@ const testCasesForCreateFolderWithContentsSchema = [
   };
 }[];
 
-describe("createOptionalWithDefaultValidationSchema", () => {
+describe("createOptionalValidationFragmentSchema", () => {
   for (const { testInput, testOutcome } of testCasesForCreateFolderWithContentsSchema) {
     it(`for ${testInput.testCaseDescription} parsing should ${testOutcome.testBehaviourDescription}`, async () => {
-      const OptionalWithDefaultValidationSchema = createOptionalWithDefaultValidationSchema(
+      const OptionalValidationFragmentSchema = createOptionalValidationFragmentSchema(
         testInput.data.schema.validatorOptions,
         {
           defaultShorthand: testInput.data.schema.defaultShorthand,
         },
       );
-      const parsingResult = OptionalWithDefaultValidationSchema.safeParse(testInput.data.input);
+      const parsingResult = OptionalValidationFragmentSchema.safeParse(testInput.data.input);
       expect(parsingResult.success).toBe(testOutcome.data.result);
     });
   }

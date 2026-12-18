@@ -6,18 +6,18 @@ import {
   inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
   inputPromptValidatorTypeToRequiredSchemaDataMapper,
 } from "../../../validator/codec/shorthands/inputPromptValidator.js";
-import { createOptionalValidationSchema } from "./factories/optionalValidationSchema.js";
-import { createOptionalWithDefaultValidationSchema } from "./factories/optionalWithDefaultValidationSchema.js";
-import { createRequiredValidationSchema } from "./factories/requiredValidationSchema.js";
+import { createOptionalValidationFragmentSchema } from "./factories/optionalValidationFragmentSchema.js";
+import { createOptionalWithDefaultValidationFragmentSchema } from "./factories/optionalWithDefaultValidationFragmentSchema.js";
+import { createRequiredValidationFragmentSchema } from "./factories/requiredValidationFragmentSchema.js";
 
 export const InputPromptValidationSchema = z.union([
-  createOptionalValidationSchema(inputPromptValidatorTypeToOptionalSchemaDataMapper, {
+  createOptionalValidationFragmentSchema(inputPromptValidatorTypeToOptionalSchemaDataMapper, {
     defaultShorthand: WorkflowStepInputPromptValidatorType.String,
   }),
-  createRequiredValidationSchema(inputPromptValidatorTypeToRequiredSchemaDataMapper, {
+  createRequiredValidationFragmentSchema(inputPromptValidatorTypeToRequiredSchemaDataMapper, {
     defaultShorthand: WorkflowStepInputPromptValidatorType.String,
   }),
-  createOptionalWithDefaultValidationSchema(
+  createOptionalWithDefaultValidationFragmentSchema(
     inputPromptValidatorTypeToOptionalWithDefaultSchemaDataMapper,
     {
       defaultShorthand: WorkflowStepInputPromptValidatorType.String,
